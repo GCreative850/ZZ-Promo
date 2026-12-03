@@ -9,10 +9,8 @@ on:
           - truckprofit
           - shiftpilot
         default: truckprofit
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/adpilot-campaign-test.yml
+  schedule:
+    - cron: '17 15 * * *'
 permissions:
   contents: read
 concurrency:
@@ -24,11 +22,22 @@ jobs:
     timeout-minutes: 5
     env:
       CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
-      PRODUCT: ${{ inputs.product || 'truckprofit' }}
+      PRODUCT: ${{ inputs.product || 'shiftpilot' }}
     steps:
+      - name: Limit scheduled test to December 4 UTC
+        id: gate
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule && "$(date -u +%F)" != 2026-12-04 ]]; then
+            echo 'enabled=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'enabled=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Install image renderer
+        if: steps.gate.outputs.enabled == 'true'
         run: python3 -m pip install --disable-pip-version-check pillow==11.3.0
       - name: Render six draft slides, upload and validate
+        if: steps.gate.outputs.enabled == 'true'
         shell: bash
         run: |
           python3 - <<'PY'
