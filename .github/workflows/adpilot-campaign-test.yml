@@ -1,0 +1,110 @@
+name: AdPilot campaign media pipeline
+on:
+  workflow_dispatch:
+    inputs:
+      product:
+        description: Product to render (draft only)
+        type: choice
+        options:
+          - truckprofit
+          - shiftpilot
+        default: truckprofit
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/adpilot-campaign-test.yml
+permissions:
+  contents: read
+concurrency:
+  group: adpilot-campaign-draft
+  cancel-in-progress: false
+jobs:
+  render-and-host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
+      PRODUCT: ${{ inputs.product || 'truckprofit' }}
+    steps:
+      - name: Install image renderer
+        run: python3 -m pip install --disable-pip-version-check pillow==11.3.0
+      - name: Render six draft slides, upload and validate
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, time, hashlib, base64, json, io
+          from urllib.parse import urlsplit, unquote, urlencode
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          from PIL import Image, ImageDraw, ImageFont
+          raw=os.environ.get('CLOUDINARY_URL','').strip().removeprefix('CLOUDINARY_URL=').strip().strip('"').strip("'")
+          config=urlsplit(raw)
+          if config.scheme!='cloudinary' or not config.username or not config.password or config.hostname!='bsr8c2k6':
+              raise SystemExit('Invalid Cloudinary configuration')
+          key,secret=unquote(config.username),unquote(config.password)
+          catalog={
+              'truckprofit':('TruckProfit','#103F30','19.99','https://creativemind8362.gumroad.com/l/ewqujj',[
+                  ('Busy truck. Real profit?', 'Sales are only half the story.'),
+                  ('Know your costs.', 'Consider ingredients, packaging, labor, fuel and fees.'),
+                  ('Price with a plan.', 'Use a menu pricing calculator to explore your options.'),
+                  ('Before you book an event.', 'Estimate sales and costs before making a commitment.'),
+                  ('See the bigger picture.', 'Daily profit, menu pricing and event planning in one spreadsheet toolkit.'),
+                  ('Stop guessing.', 'Get the TruckProfit digital toolkit.')]),
+              'shiftpilot':('ShiftPilot','#182C59','29','https://creativemind8362.gumroad.com/l/dqmiv',[
+                  ('Less paperwork. More focus.', 'Make time to manage your restaurant.'),
+                  ('Start with a plan.', 'Organize the priorities for your next shift.'),
+                  ('Keep tasks visible.', 'Make daily expectations easy to communicate.'),
+                  ('Build a routine.', 'Review what worked and what needs attention.'),
+                  ('Make management simpler.', 'Explore the ShiftPilot restaurant management toolkit.'),
+                  ('Take the next step.', 'Get the ShiftPilot digital toolkit.')])}
+          product=os.environ['PRODUCT']
+          if product not in catalog:
+              raise SystemExit('Unsupported product')
+          name,bg,price,link,slides=catalog[product]
+          fontpath='/usr/share/fonts/truetype/dejavu/DejaVuSans'
+          def font(size,bold=False):
+              return ImageFont.truetype(fontpath+('-Bold' if bold else '')+'.ttf',size)
+          def wrap(d,s,f,width):
+              lines=[]; line=''
+              for word in s.split():
+                  test=(line+' '+word).strip()
+                  if line and d.textlength(test,font=f)>width:
+                      lines.append(line); line=word
+                  else: line=test
+              return '\n'.join(lines+[line])
+          manifest={'mode':'DRAFT_ONLY','product':name,'price_unverified':price,'product_url_unverified':link,'media':[]}
+          for i,(headline,body) in enumerate(slides,1):
+              im=Image.new('RGB',(1080,1080),bg)
+              d=ImageDraw.Draw(im)
+              cream='#F7F4E9'; gold='#EAC36B'
+              d.rounded_rectangle((52,52,1028,1028),radius=34,outline='#A7B5A9',width=3)
+              d.text((92,96),name,font=font(50,True),fill=gold)
+              d.text((92,176),'BUSINESS TOOLKIT',font=font(25,True),fill=cream)
+              d.line((92,234,988,234),fill=gold,width=4)
+              d.multiline_text((92,300),wrap(d,headline,font(83,True),890),font=font(83,True),fill=cream,spacing=12)
+              d.multiline_text((92,630),wrap(d,body,font(38),890),font=font(38),fill=cream,spacing=15)
+              d.rounded_rectangle((92,856,988,952),radius=22,fill=gold)
+              label=('$'+price+'  •  View toolkit') if i==6 else ('SWIPE  •  '+str(i)+' / 6')
+              d.text((122,882),label,font=font(33,True),fill=bg)
+              d.text((92,980),'DRAFT / NOT FOR PUBLICATION',font=font(20),fill=cream)
+              b=io.BytesIO(); im.save(b,format='PNG',optimize=True)
+              params={'public_id':'adpilot-draft-'+product+'-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'+str(i),'timestamp':str(int(time.time())),'overwrite':'false'}
+              sig=hashlib.sha256(('&'.join(k+'='+params[k] for k in sorted(params))+secret).encode()).hexdigest()
+              payload=urlencode({**params,'api_key':key,'signature':sig,'file':'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()}).encode()
+              try:
+                  with urlopen(Request('https://api.cloudinary.com/v1_1/bsr8c2k6/image/upload',data=payload),timeout=30) as r: result=json.load(r)
+                  url=result.get('secure_url',''); u=urlsplit(url)
+                  if u.scheme!='https' or u.hostname!='res.cloudinary.com' or not u.path.startswith('/bsr8c2k6/'): raise SystemExit('Invalid hosted URL')
+                  with urlopen(url,timeout=20) as r:
+                      if r.status!=200 or not r.headers.get('Content-Type','').startswith('image/'): raise SystemExit('Delivery check failed')
+                      delivered=Image.open(io.BytesIO(r.read()))
+                      if delivered.size!=(1080,1080): raise SystemExit('Incorrect media dimensions')
+                  manifest['media'].append(url)
+              except HTTPError as e: raise SystemExit('Media request rejected with HTTP '+str(e.code)) from None
+              except URLError: raise SystemExit('Media network failure') from None
+          output=json.dumps(manifest)
+          print('ADPILOT_MANIFEST='+output)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('## Six draft slides rendered and hosted\n\n')
+              f.write('\n'.join('- '+u for u in manifest['media'])+'\n\nNo publishing was attempted.\n')
+          PY
