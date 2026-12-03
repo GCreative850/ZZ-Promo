@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   render-and-host:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 9
     env:
       CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
@@ -57,7 +57,8 @@ jobs:
           if product not in catalog:
               raise SystemExit('Unsupported product')
           name,bg,price,link,_=catalog[product]
-          day=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          from zoneinfo import ZoneInfo
+          day=datetime.datetime.now(ZoneInfo('America/Chicago')).date().isoformat()
           if c.get('date')!=day or c.get('id')!=day+'-'+product:
               raise SystemExit('Campaign is not current')
           slides=c.get('slides',[])
@@ -104,7 +105,7 @@ jobs:
               import subprocess, sys
               try:
                   subprocess.run([sys.executable,'-m','pip','install','--quiet','playwright==1.51.0'],check=True,timeout=75)
-                  subprocess.run([sys.executable,'-m','playwright','install','chromium'],check=True,timeout=100)
+                  subprocess.run([sys.executable,'-m','playwright','install','--with-deps','chromium'],check=True,timeout=100)
                   from playwright.sync_api import sync_playwright
                   with sync_playwright() as pw:
                       browser=pw.chromium.launch(headless=True)
