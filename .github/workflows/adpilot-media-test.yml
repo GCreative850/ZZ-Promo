@@ -21,7 +21,16 @@ jobs:
           from urllib.parse import urlsplit, unquote, urlencode
           from urllib.request import Request, urlopen
           from urllib.error import HTTPError, URLError
-          config = urlsplit(os.environ.get('CLOUDINARY_URL',''))
+          raw = os.environ.get('CLOUDINARY_URL','').strip()
+          if not raw:
+              raise SystemExit('CLOUDINARY_URL secret missing or empty.')
+          raw = raw.removeprefix('CLOUDINARY_URL=').strip().strip('"').strip("'")
+          if '<your_api_' in raw or '<' in raw or '>' in raw:
+              raise SystemExit('Secret contains placeholder credentials. Use the real API key and secret.')
+          try:
+              config = urlsplit(raw)
+          except ValueError:
+              raise SystemExit('Secret URL format invalid.') from None
           if config.scheme != 'cloudinary' or not config.username or not config.password or config.hostname != 'bsr8c2k6':
               raise SystemExit('Configure the CLOUDINARY_URL Actions secret for the AdPilot cloud.')
           key, secret = unquote(config.username), unquote(config.password)
