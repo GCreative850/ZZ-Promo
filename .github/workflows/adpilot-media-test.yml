@@ -1,0 +1,52 @@
+name: AdPilot media diagnostic
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: adpilot-media-diagnostic
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
+    steps:
+      - name: Signed sample upload and public delivery check
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, time, hashlib, base64, json, struct, zlib
+          from urllib.parse import urlsplit, unquote, urlencode
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          config = urlsplit(os.environ.get('CLOUDINARY_URL',''))
+          if config.scheme != 'cloudinary' or not config.username or not config.password or config.hostname != 'bsr8c2k6':
+              raise SystemExit('Configure the CLOUDINARY_URL Actions secret for the AdPilot cloud.')
+          key, secret = unquote(config.username), unquote(config.password)
+          def chunk(kind, data):
+              return struct.pack('!I',len(data)) + kind + data + struct.pack('!I',zlib.crc32(kind+data)&0xffffffff)
+          w=h=320
+          rows = b''.join(b'\x00'+bytes([16,63,48])*w for _ in range(h))
+          png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('!2I5B',w,h,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(rows))+chunk(b'IEND',b'')
+          params={'public_id':'adpilot-diagnostic-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'],'timestamp':str(int(time.time())),'overwrite':'false'}
+          signature=hashlib.sha256(('&'.join(k+'='+params[k] for k in sorted(params))+secret).encode()).hexdigest()
+          body=urlencode({**params,'api_key':key,'signature':signature,'file':'data:image/png;base64,'+base64.b64encode(png).decode()}).encode()
+          try:
+              with urlopen(Request('https://api.cloudinary.com/v1_1/bsr8c2k6/image/upload',data=body),timeout=30) as r:
+                  result=json.load(r)
+              url=result.get('secure_url','')
+              target=urlsplit(url)
+              if target.scheme!='https' or target.hostname!='res.cloudinary.com' or not target.path.startswith('/bsr8c2k6/'):
+                  raise SystemExit('Unexpected delivery URL.')
+              with urlopen(url,timeout=20) as r:
+                  if r.status!=200 or not r.headers.get('Content-Type','').startswith('image/'):
+                      raise SystemExit('Public delivery check failed.')
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+                  f.write('## Upload and delivery passed\n\n'+url+'\n')
+          except HTTPError as e:
+              raise SystemExit('Media request rejected with HTTP '+str(e.code)) from None
+          except URLError:
+              raise SystemExit('Media network request failed.') from None
+          PY
