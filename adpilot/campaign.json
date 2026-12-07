@@ -1,32 +1,32 @@
 {
-  "id": "2026-12-06-shiftpilot",
-  "date": "2026-12-06",
-  "product": "shiftpilot",
+  "id": "2026-12-07-truckprofit",
+  "date": "2026-12-07",
+  "product": "truckprofit",
   "slides": [
     [
-      "What did your restaurant throw away today?",
-      "A quick waste review can reveal patterns worth investigating."
+      "Sold out. But did you make a profit?",
+      "A busy service can hide costs. Review the numbers before calling it a great day."
     ],
     [
-      "Separate the reasons",
-      "Note whether food was spoiled, overprepared, returned or trimmed during prep."
+      "Start with actual sales",
+      "Example: 80 meals at USD 10 each bring in USD 800 before expenses."
     ],
     [
-      "Count before you discard",
-      "Record quantities consistently so different shifts can compare their notes."
+      "Subtract the cost of serving",
+      "At USD 4 per meal for ingredients and packaging, subtract USD 320."
     ],
     [
-      "Look for repeat items",
-      "If the same ingredient keeps going unused, review ordering and prep quantities."
+      "Remember the rest of your costs",
+      "If labor, fuel and other daily costs total USD 250, subtract those too."
     ],
     [
-      "Change one thing next week",
-      "Test a smaller prep batch or a revised order, then compare your waste notes."
+      "See what is left",
+      "In this simplified example, USD 230 remains before any other expenses and taxes."
     ],
     [
-      "Make reviews part of management",
-      "Explore ShiftPilot, a digital restaurant management toolkit."
+      "Make the daily review a habit",
+      "Explore TruckProfit's daily profit calculator and menu pricing calculator."
     ]
   ],
-  "caption": "Before the next ordering cycle, review what your restaurant discarded and why. Start with one recurring waste item, test a small change and compare your notes next week. Explore the ShiftPilot restaurant management toolkit: https://creativemind8362.gumroad.com/l/dqmiv #RestaurantManagement #FoodWaste #RestaurantOwner #HospitalityManagement"
+  "caption": "Selling out feels great, but revenue is not profit. This simplified example shows why food truck owners should review sales, serving costs and other expenses after each service. Use your actual numbers and include every relevant cost. Explore the TruckProfit digital toolkit: https://creativemind8362.gumroad.com/l/ewqujj #FoodTruckOwner #FoodTruckBusiness #FoodCost #SmallBusinessFinance"
 }
