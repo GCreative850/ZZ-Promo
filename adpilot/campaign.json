@@ -1,32 +1,32 @@
 {
-  "id": "2026-12-07-truckprofit",
-  "date": "2026-12-07",
-  "product": "truckprofit",
+  "id": "2026-12-08-shiftpilot",
+  "date": "2026-12-08",
+  "product": "shiftpilot",
   "slides": [
     [
-      "Sold out. But did you make a profit?",
-      "A busy service can hide costs. Review the numbers before calling it a great day."
+      "Three people off. Who covers dinner?",
+      "A schedule can look complete until availability and peak-hour needs collide."
     ],
     [
-      "Start with actual sales",
-      "Example: 80 meals at USD 10 each bring in USD 800 before expenses."
+      "Start with the busy hours",
+      "Example: Friday dinner needs two cooks and three servers from 6 to 8 PM."
     ],
     [
-      "Subtract the cost of serving",
-      "At USD 4 per meal for ingredients and packaging, subtract USD 320."
+      "Check availability first",
+      "Confirm who can actually work those hours before assigning the shifts."
     ],
     [
-      "Remember the rest of your costs",
-      "If labor, fuel and other daily costs total USD 250, subtract those too."
+      "Count roles, not just people",
+      "Five staff on duty may still leave a gap if only one is trained to cook."
     ],
     [
-      "See what is left",
-      "In this simplified example, USD 230 remains before any other expenses and taxes."
+      "Review breaks and backup coverage",
+      "Check break requirements and agree on a backup plan before sharing the schedule."
     ],
     [
-      "Make the daily review a habit",
-      "Explore TruckProfit's daily profit calculator and menu pricing calculator."
+      "Build a better management routine",
+      "Explore ShiftPilot, a digital restaurant management toolkit."
     ]
   ],
-  "caption": "Selling out feels great, but revenue is not profit. This simplified example shows why food truck owners should review sales, serving costs and other expenses after each service. Use your actual numbers and include every relevant cost. Explore the TruckProfit digital toolkit: https://creativemind8362.gumroad.com/l/ewqujj #FoodTruckOwner #FoodTruckBusiness #FoodCost #SmallBusinessFinance"
+  "caption": "Could your Friday dinner schedule survive three availability conflicts? Start with peak-hour staffing needs, check availability by role, and review breaks and backup coverage before sharing the roster. The staffing example is illustrative; use your restaurant's actual needs. Explore the ShiftPilot restaurant management toolkit: https://creativemind8362.gumroad.com/l/dqmiv #RestaurantManager #RestaurantOwner #StaffScheduling #RestaurantOperations"
 }
