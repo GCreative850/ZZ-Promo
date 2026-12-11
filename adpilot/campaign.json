@@ -1,32 +1,32 @@
 {
-  "id": "2026-12-10-shiftpilot",
-  "date": "2026-12-10",
-  "product": "shiftpilot",
+  "id": "2026-12-11-truckprofit",
+  "date": "2026-12-11",
+  "product": "truckprofit",
   "slides": [
     [
-      "Still writing the roster from scratch?",
-      "Try this simple pre-shift planning routine before building your next restaurant schedule."
+      "Can you sell enough meals to cover your event?",
+      "Walk through three TruckProfit calculator use cases with one illustrative food truck example."
     ],
     [
-      "Set a 10-minute planning block",
-      "Illustrative routine: spend two minutes reviewing expected demand and peak service hours."
+      "Start with menu pricing",
+      "Example: a meal sells for USD 15 and costs USD 6 to serve. Contribution is USD 9 per meal."
     ],
     [
-      "Check availability in one pass",
-      "Spend three minutes reviewing time-off requests and confirming who can cover each role."
+      "Check event profitability",
+      "With USD 300 in fixed event costs, divide 300 by 9. You need 34 whole meals to cover costs."
     ],
     [
-      "Spot gaps before sharing",
-      "Spend three minutes checking station coverage, breaks and backup options."
+      "Try a realistic sales scenario",
+      "At 50 meals, sales are USD 750. Variable costs are USD 300 and fixed costs are USD 300."
     ],
     [
-      "Finish with a final check",
-      "Use the last two minutes to note unresolved gaps. Allow extra time for complex schedules."
+      "Review your daily profit",
+      "In this simplified example, USD 150 remains. Include any other actual expenses in your review."
     ],
     [
-      "Make planning a regular habit",
-      "Explore ShiftPilot, a digital restaurant management toolkit."
+      "Put your own numbers to work",
+      "Explore TruckProfit: menu pricing, event profitability and daily profit calculators."
     ]
   ],
-  "caption": "Try a focused 10-minute pre-roster review: two minutes for demand, three for availability, three for coverage and two for unresolved gaps. This is an illustrative planning routine, not a promised time saving or a product feature. Explore the ShiftPilot restaurant management toolkit: https://creativemind8362.gumroad.com/l/dqmiv #RestaurantManager #RestaurantOwner #StaffScheduling #RestaurantOperations"
+  "caption": "Can your next event cover its costs? Save this illustrative calculation: divide fixed event costs by contribution per meal, then round up to whole meals. Use your actual expenses. Explore TruckProfit's menu pricing calculator, event profitability planner and daily profit calculator: https://creativemind8362.gumroad.com/l/ewqujj #FoodTruckOwner #FoodTruckBusiness #MenuPricing #EventVendors"
 }
