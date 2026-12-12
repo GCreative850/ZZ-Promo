@@ -1,32 +1,32 @@
 {
-  "id": "2026-12-11-truckprofit",
-  "date": "2026-12-11",
-  "product": "truckprofit",
+  "id": "2026-12-12-shiftpilot",
+  "date": "2026-12-12",
+  "product": "shiftpilot",
   "slides": [
     [
-      "Can you sell enough meals to cover your event?",
-      "Walk through three TruckProfit calculator use cases with one illustrative food truck example."
+      "Could USD 25 a day be slipping away?",
+      "Example: small avoidable expenses can add up across a month of restaurant operations."
     ],
     [
-      "Start with menu pricing",
-      "Example: a meal sells for USD 15 and costs USD 6 to serve. Contribution is USD 9 per meal."
+      "Review discarded ingredients",
+      "Note what was discarded, why it happened and the estimated ingredient cost."
     ],
     [
-      "Check event profitability",
-      "With USD 300 in fixed event costs, divide 300 by 9. You need 34 whole meals to cover costs."
+      "Check unexpected overtime",
+      "Compare planned hours with actual hours. Look for recurring coverage gaps."
     ],
     [
-      "Try a realistic sales scenario",
-      "At 50 meals, sales are USD 750. Variable costs are USD 300 and fixed costs are USD 300."
+      "Watch excess inventory",
+      "Check stock before ordering. Use recent demand to guide quantities."
     ],
     [
-      "Review your daily profit",
-      "In this simplified example, USD 150 remains. Include any other actual expenses in your review."
+      "Put the daily cost in perspective",
+      "Example: USD 25 in avoidable costs each day for 30 days totals USD 750."
     ],
     [
-      "Put your own numbers to work",
-      "Explore TruckProfit: menu pricing, event profitability and daily profit calculators."
+      "Make cost reviews a routine",
+      "Explore ShiftPilot, a restaurant management toolkit, and review your own operating costs."
     ]
   ],
-  "caption": "Can your next event cover its costs? Save this illustrative calculation: divide fixed event costs by contribution per meal, then round up to whole meals. Use your actual expenses. Explore TruckProfit's menu pricing calculator, event profitability planner and daily profit calculator: https://creativemind8362.gumroad.com/l/ewqujj #FoodTruckOwner #FoodTruckBusiness #MenuPricing #EventVendors"
+  "caption": "Where are small operating expenses adding up in your restaurant? Review discarded ingredients, unexpected overtime and excess inventory. Illustrative example: USD 25 per day over 30 days totals USD 750, not a promised saving. Explore the ShiftPilot restaurant management toolkit: https://creativemind8362.gumroad.com/l/dqmiv #RestaurantOwner #RestaurantManagement #FoodWaste #RestaurantOperations"
 }
