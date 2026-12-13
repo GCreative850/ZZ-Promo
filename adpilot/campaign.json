@@ -1,32 +1,32 @@
 {
-  "id": "2026-12-12-shiftpilot",
-  "date": "2026-12-12",
-  "product": "shiftpilot",
+  "id": "2026-12-13-truckprofit",
+  "date": "2026-12-13",
+  "product": "truckprofit",
   "slides": [
     [
-      "Could USD 25 a day be slipping away?",
-      "Example: small avoidable expenses can add up across a month of restaurant operations."
+      "Does your best seller earn enough per order?",
+      "Example: compare two meals by contribution after ingredient and packaging costs."
     ],
     [
-      "Review discarded ingredients",
-      "Note what was discarded, why it happened and the estimated ingredient cost."
+      "Meal A: the popular choice",
+      "Example: sell at USD 12 with USD 5 in variable costs. Contribution is USD 7 per order."
     ],
     [
-      "Check unexpected overtime",
-      "Compare planned hours with actual hours. Look for recurring coverage gaps."
+      "Meal B: the higher-priced option",
+      "Example: sell at USD 15 with USD 6 in variable costs. Contribution is USD 9 per order."
     ],
     [
-      "Watch excess inventory",
-      "Check stock before ordering. Use recent demand to guide quantities."
+      "Compare equal sales volumes",
+      "At 40 orders each, A contributes USD 280 and B contributes USD 360 before other expenses."
     ],
     [
-      "Put the daily cost in perspective",
-      "Example: USD 25 in avoidable costs each day for 30 days totals USD 750."
+      "Contribution is not net profit",
+      "Subtract labor, fuel, fees and other costs not already counted to estimate daily profit."
     ],
     [
-      "Make cost reviews a routine",
-      "Explore ShiftPilot, a restaurant management toolkit, and review your own operating costs."
+      "Compare your own menu with TruckProfit",
+      "Explore the menu pricing calculator, daily profit calculator and event profitability planner."
     ]
   ],
-  "caption": "Where are small operating expenses adding up in your restaurant? Review discarded ingredients, unexpected overtime and excess inventory. Illustrative example: USD 25 per day over 30 days totals USD 750, not a promised saving. Explore the ShiftPilot restaurant management toolkit: https://creativemind8362.gumroad.com/l/dqmiv #RestaurantOwner #RestaurantManagement #FoodWaste #RestaurantOperations"
+  "caption": "Which menu item contributes more toward your food truck's expenses? Compare selling price minus variable cost per order before deciding what to promote. This illustrative example assumes equal order volumes; contribution is not net profit. Explore TruckProfit's menu pricing, daily profit and event profitability calculators: https://creativemind8362.gumroad.com/l/ewqujj #FoodTruckOwner #MenuPricing #FoodCost #FoodTruckBusiness"
 }
