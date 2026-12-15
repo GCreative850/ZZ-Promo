@@ -1,32 +1,32 @@
 {
-  "id": "2026-12-13-truckprofit",
-  "date": "2026-12-13",
-  "product": "truckprofit",
+  "id": "2026-12-15-shiftpilot",
+  "date": "2026-12-15",
+  "product": "shiftpilot",
   "slides": [
     [
-      "Does your best seller earn enough per order?",
-      "Example: compare two meals by contribution after ingredient and packaging costs."
+      "Who covers the kitchen when breaks overlap?",
+      "A roster can look fully staffed until two key people step away at once."
     ],
     [
-      "Meal A: the popular choice",
-      "Example: sell at USD 12 with USD 5 in variable costs. Contribution is USD 7 per order."
+      "Map the rush",
+      "Example: mark the dinner rush from 6 to 8 PM before assigning break windows."
     ],
     [
-      "Meal B: the higher-priced option",
-      "Example: sell at USD 15 with USD 6 in variable costs. Contribution is USD 9 per order."
+      "Check coverage by station",
+      "Identify who can cover the grill, prep and register while each person takes a break."
     ],
     [
-      "Compare equal sales volumes",
-      "At 40 orders each, A contributes USD 280 and B contributes USD 360 before other expenses."
+      "Stagger breaks where lawful",
+      "Plan breaks around coverage needs while honoring required timing and rest periods."
     ],
     [
-      "Contribution is not net profit",
-      "Subtract labor, fuel, fees and other costs not already counted to estimate daily profit."
+      "Confirm the handoff",
+      "Ask each shift lead to confirm coverage and flag gaps before the roster goes live."
     ],
     [
-      "Compare your own menu with TruckProfit",
-      "Explore the menu pricing calculator, daily profit calculator and event profitability planner."
+      "Explore ShiftPilot",
+      "Take a look at the ShiftPilot restaurant management toolkit."
     ]
   ],
-  "caption": "Which menu item contributes more toward your food truck's expenses? Compare selling price minus variable cost per order before deciding what to promote. This illustrative example assumes equal order volumes; contribution is not net profit. Explore TruckProfit's menu pricing, daily profit and event profitability calculators: https://creativemind8362.gumroad.com/l/ewqujj #FoodTruckOwner #MenuPricing #FoodCost #FoodTruckBusiness"
+  "caption": "A full roster does not always mean full station coverage. Before posting your next schedule, check overlapping breaks, station handoffs and peak-hour demand. Follow applicable break requirements. Explore the ShiftPilot restaurant management toolkit: https://creativemind8362.gumroad.com/l/dqmiv #RestaurantManager #RestaurantOwner #StaffScheduling #RestaurantOperations"
 }
