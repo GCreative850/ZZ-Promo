@@ -1,32 +1,32 @@
 {
-  "id": "2026-12-15-shiftpilot",
-  "date": "2026-12-15",
-  "product": "shiftpilot",
+  "id": "2026-12-16-truckprofit",
+  "date": "2026-12-16",
+  "product": "truckprofit",
   "slides": [
     [
-      "Who covers the kitchen when breaks overlap?",
-      "A roster can look fully staffed until two key people step away at once."
+      "Did card fees eat your food truck margin?",
+      "Illustrative example: 100 card orders at 12 USD each bring in 1,200 USD in sales."
     ],
     [
-      "Map the rush",
-      "Example: mark the dinner rush from 6 to 8 PM before assigning break windows."
+      "Start with your sales",
+      "Assume food, packaging, labor and other operating costs total 850 USD."
     ],
     [
-      "Check coverage by station",
-      "Identify who can cover the grill, prep and register while each person takes a break."
+      "Count percentage fees",
+      "At an illustrative 3% processing rate, 1,200 USD in card sales costs 36 USD."
     ],
     [
-      "Stagger breaks where lawful",
-      "Plan breaks around coverage needs while honoring required timing and rest periods."
+      "Add the per-order charge",
+      "At 0.30 USD per transaction, 100 orders add another 30 USD in fees."
     ],
     [
-      "Confirm the handoff",
-      "Ask each shift lead to confirm coverage and flag gaps before the roster goes live."
+      "Recalculate what remains",
+      "1,200 minus 850 minus 66 equals 284 USD, not 350 USD. Use your actual fee schedule."
     ],
     [
-      "Explore ShiftPilot",
-      "Take a look at the ShiftPilot restaurant management toolkit."
+      "Check your numbers with TruckProfit",
+      "Explore the daily profit calculator and include your actual processing costs in your review."
     ]
   ],
-  "caption": "A full roster does not always mean full station coverage. Before posting your next schedule, check overlapping breaks, station handoffs and peak-hour demand. Follow applicable break requirements. Explore the ShiftPilot restaurant management toolkit: https://creativemind8362.gumroad.com/l/dqmiv #RestaurantManager #RestaurantOwner #StaffScheduling #RestaurantOperations"
+  "caption": "Card processing fees can change what you keep after a busy service. In this illustrative example, 66 USD in fees reduces the amount remaining after listed expenses from 350 to 284 USD. Check your actual processor rates and all applicable costs. Explore TruckProfit's daily profit calculator: https://creativemind8362.gumroad.com/l/ewqujj #FoodTruckOwner #FoodTruckBusiness #FoodCost #SmallBusinessFinance"
 }
