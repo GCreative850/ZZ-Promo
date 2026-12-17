@@ -1,32 +1,32 @@
 {
-  "id": "2026-12-16-truckprofit",
-  "date": "2026-12-16",
-  "product": "truckprofit",
+  "id": "2026-12-17-shiftpilot",
+  "date": "2026-12-17",
+  "product": "shiftpilot",
   "slides": [
     [
-      "Did card fees eat your food truck margin?",
-      "Illustrative example: 100 card orders at 12 USD each bring in 1,200 USD in sales."
+      "Does dinner shift start with a guessing game?",
+      "Try this short handoff routine before the lunch crew clocks out."
     ],
     [
-      "Start with your sales",
-      "Assume food, packaging, labor and other operating costs total 850 USD."
+      "Check the next shift's coverage",
+      "Example: a cashier leaves at 4. Confirm who covers the register before the changeover."
     ],
     [
-      "Count percentage fees",
-      "At an illustrative 3% processing rate, 1,200 USD in card sales costs 36 USD."
+      "Flag what is running low",
+      "Tell the incoming lead which ingredients need prep before the dinner rush."
     ],
     [
-      "Add the per-order charge",
-      "At 0.30 USD per transaction, 100 orders add another 30 USD in fees."
+      "Give unfinished work an owner",
+      "Name who will finish each open task and when it needs to be done."
     ],
     [
-      "Recalculate what remains",
-      "1,200 minus 850 minus 66 equals 284 USD, not 350 USD. Use your actual fee schedule."
+      "Confirm the first priority",
+      "Ask the incoming lead to repeat the urgent items. Keep required safety checks in place."
     ],
     [
-      "Check your numbers with TruckProfit",
-      "Explore the daily profit calculator and include your actual processing costs in your review."
+      "Explore ShiftPilot",
+      "Looking for restaurant management resources? Take a look at the ShiftPilot toolkit."
     ]
   ],
-  "caption": "Card processing fees can change what you keep after a busy service. In this illustrative example, 66 USD in fees reduces the amount remaining after listed expenses from 350 to 284 USD. Check your actual processor rates and all applicable costs. Explore TruckProfit's daily profit calculator: https://creativemind8362.gumroad.com/l/ewqujj #FoodTruckOwner #FoodTruckBusiness #FoodCost #SmallBusinessFinance"
+  "caption": "Does your dinner crew spend its first few minutes figuring out what lunch left behind? Try a short shift handoff: confirm coverage, flag low stock, assign unfinished work and agree on priorities. This is a general planning exercise, not a product feature or promised time saving. Explore the ShiftPilot restaurant management toolkit: https://creativemind8362.gumroad.com/l/dqmiv #RestaurantManager #RestaurantOwner #ShiftManagement #RestaurantOperations"
 }
