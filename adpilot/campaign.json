@@ -1,32 +1,32 @@
 {
-  "id": "2026-12-20-truckprofit",
-  "date": "2026-12-20",
+  "id": "2026-12-21-truckprofit",
+  "date": "2026-12-21",
   "product": "truckprofit",
   "slides": [
     [
-      "How many meals pay for your event spot?",
-      "Illustrative example: compare two vendor fees before committing to your next food truck event."
+      "Did your lunch rush actually make money?",
+      "Illustrative example: follow one food truck lunch service from sales to profit."
     ],
     [
-      "Start with each meal",
-      "A meal sells for 14 USD and costs 6 USD to serve. That leaves 8 USD toward fixed costs."
+      "Start with total sales",
+      "Sell 75 meals at 12 USD each. Total sales: 900 USD."
     ],
     [
-      "Count the fixed expenses",
-      "Example: a 160 USD vendor fee plus 80 USD in other fixed costs totals 240 USD."
+      "Subtract the cost of serving meals",
+      "At 5 USD per meal for ingredients and packaging, serving costs total 375 USD."
     ],
     [
-      "Find your break-even point",
-      "Divide 240 by 8: you need 30 meals to cover the listed costs."
+      "Include the rest of your costs",
+      "Example: labor 180 USD, fuel 45 USD, fees 30 USD and other overhead 90 USD. Total: 345 USD."
     ],
     [
-      "What if the vendor fee doubles?",
-      "Fixed costs rise to 400 USD. Now you need 50 meals to cover the listed costs."
+      "Calculate what remains",
+      "900 minus 375 minus 345 equals 180 USD, or 20% of sales, after the listed costs."
     ],
     [
-      "Plan before you book",
-      "Explore TruckProfit's event profitability planner and use your own costs before choosing a spot."
+      "Check your own daily numbers",
+      "Explore TruckProfit's daily profit calculator. Include all applicable expenses."
     ]
   ],
-  "caption": "Before booking a food truck event, compare the break-even sales required at different vendor fees. Save this illustrative example and include all your actual costs when planning. Explore TruckProfit's event profitability planner, menu pricing calculator and daily profit calculator: https://creativemind8362.gumroad.com/l/ewqujj #FoodTruckOwner #EventVendors #FoodTruckBusiness #SmallBusinessFinance #AdPilot20261220TruckProfit"
+  "caption": "A busy lunch rush can hide the difference between sales and profit. In this illustrative example, 900 USD in sales leaves 180 USD after the listed costs. Use your actual figures and include all applicable expenses. Explore TruckProfit's daily profit calculator: https://creativemind8362.gumroad.com/l/ewqujj #FoodTruckOwner #FoodTruckBusiness #FoodCost #SmallBusinessFinance #AdPilot20261221TruckProfit"
 }
